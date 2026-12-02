@@ -59,6 +59,7 @@ Built using React, FastAPI, and ONNX Runtime Web.
 ### Login & Signup
 
 ![DiabetesCare Login](images/login.png)
+![DiabetesCare Signup](images/signup.png)
 
 ### Dashboard & Analytics
 
