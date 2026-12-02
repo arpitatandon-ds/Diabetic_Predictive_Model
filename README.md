@@ -8,17 +8,51 @@ DiabetesCare combines Machine Learning with modern web technologies to provide a
 
 The application uses an SVM model trained in Python and converted to ONNX format for browser-based inference.
 
-## Key Features
+## Applications
 
-- **User Authentication:** User registration and login using JWT-based authentication.
+This project includes two versions of the Diabetes Prediction System.
+
+### 1. Streamlit Application (Original Version)
+
+Built using Python and Streamlit.
+
+**Features:**
+- User registration and login.
+- Diabetes prediction using a Support Vector Machine (SVM).
+- Prediction probability display.
+- PDF report generation using ReportLab.
+- Prediction history stored in CSV.
+- Dataset exploration and visualization.
+- Random Forest model evaluation.
+- Confusion matrix, classification report, and feature importance visualization.
+
+**Main Files:**
+- `myapp.py` – Diabetes prediction application.
+- `View_data.py` – Data analysis and model evaluation.
+
+### 2. DiabetesCare – Full-Stack Application (Current Version)
+
+Built using React, FastAPI, and ONNX Runtime Web.
+
+**Features:**
+- **User Authentication:** Registration and login using JWT authentication.
 - **Machine Learning Prediction:** SVM-based diabetes prediction using eight health parameters.
 - **Browser-Based Inference:** ONNX Runtime Web executes the trained model directly in the browser.
-- **Health Analytics Dashboard:** Displays total predictions, lower predicted risk, and higher predicted risk.
-- **Prediction History:** Stores and retrieves individual users' prediction records.
-- **PDF Reports:** Generates professional downloadable prediction reports.
-- **CSV Export:** Allows users to download prediction history.
-- **History Management:** Users can clear their own prediction history.
-- **Responsive UI:** Modern dashboard designed for desktop and mobile screens.
+- **Analytics Dashboard:** Displays total predictions, lower predicted risk, and higher predicted risk.
+- **Prediction History:** Stores and retrieves user-specific prediction records.
+- **PDF Reports:** Generates professional downloadable prediction reports using jsPDF.
+- **CSV Export:** Downloads prediction history.
+- **History Management:** Allows users to clear their prediction history.
+- **Responsive Interface:** Modern healthcare dashboard with a responsive layout.
+
+**Technology Stack:**
+- Frontend: React.js, Vite, JavaScript, CSS
+- Backend: Python, FastAPI
+- Database: SQLite, SQLAlchemy
+- Authentication: JWT and password hashing
+- Machine Learning: Scikit-learn, SVM, ONNX
+- Inference: ONNX Runtime Web
+- PDF Generation: jsPDF
 
 ## Tech Stack
 
