@@ -1,7 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
 venv/
 .venv/
-__pycache__/
 .env
-users.json
+*.db
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# Environment files
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# User data
 prediction_history.csv
-.ipynb_checkpoints/
+users.json
