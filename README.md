@@ -54,6 +54,21 @@ Built using React, FastAPI, and ONNX Runtime Web.
 - Inference: ONNX Runtime Web
 - PDF Generation: jsPDF
 
+## Application Screenshots
+
+### Login & Signup
+
+![DiabetesCare Login](images/login.png)
+
+### Dashboard & Analytics
+
+![DiabetesCare Dashboard](images/dashboard1.png)
+![DiabetesCare Dashboard](images/dashboard2.png)
+
+### Prediction Result & History
+
+![Prediction Result](images/dashboard3.png)
+
 ## Tech Stack
 
 | Category | Technologies |
