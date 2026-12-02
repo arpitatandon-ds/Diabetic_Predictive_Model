@@ -279,6 +279,20 @@ function App() {
 
   const [checkingAuth, setCheckingAuth] = useState(true);
 
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem("diabetescare-theme") || "light";
+  });
+
+  useEffect(() => {
+    localStorage.setItem("diabetescare-theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((currentTheme) =>
+      currentTheme === "light" ? "dark" : "light"
+    );
+  };
+
   // Restore login session after refresh
   useEffect(() => {
     const savedToken = sessionStorage.getItem("access_token");
@@ -559,7 +573,13 @@ function App() {
 
   // Show login/signup if user is not authenticated
   if (!user) {
-    return <Auth onLogin={handleLogin} />;
+    return (
+        <Auth
+          onLogin={handleLogin}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+        />
+      );
   }
 
   const totalPredictions = history.length;
@@ -574,7 +594,7 @@ function App() {
 
   // Main dashboard
   return (
-    <div className="dashboard">
+    <div className={`dashboard ${theme}-theme`}>
 
       {/* Navbar */}
       <header className="navbar">
@@ -595,9 +615,13 @@ function App() {
             {modelStatus}
           </span>
 
-          <span className="nav-user">
-            Hi, {user.name}
-          </span>
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={toggleTheme}
+          >
+            {theme === "light" ? "🌙 Dark" : "☀️ Light"}
+          </button>
 
           <button
             type="button"
@@ -610,6 +634,29 @@ function App() {
       </header>
 
       <main className="main-content">
+
+        {/* Dashboard Greeting */}
+        <section className="dashboard-greeting">
+          <div className="greeting-content">
+            <span className="greeting-eyebrow">
+              ✦ YOUR PERSONAL HEALTH SPACE
+            </span>
+
+            <h2>
+              Good to see you, <span>{user.name}!</span>
+            </h2>
+
+            <p>
+              Stay informed, track your progress, and take a step
+              towards better health.
+            </p>
+          </div>
+
+          <div className="greeting-decoration">
+            <span>♥</span>
+            <small>HEALTH FIRST</small>
+          </div>
+        </section>
 
         {/* Dashboard Analytics */}
         <section className="analytics-grid">
