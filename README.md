@@ -1,165 +1,228 @@
-# Diabetic Predictive Model
+# DiabetesCare – Diabetes Prediction & Health Analytics
 
-A machine learning project for diabetes prediction and data analysis, built with Python and Streamlit. It has two separate apps:
+A full-stack Machine Learning application that estimates diabetes risk using a Support Vector Machine (SVM) model. Built with React, FastAPI, Python, and ONNX Runtime Web, the application provides an interactive health assessment dashboard, secure user authentication, prediction history, analytics, and downloadable PDF reports.
 
-| App | File | Purpose | Algorithm |
-|-----|------|---------|-----------|
-| **Diabetes Prediction System** | `myapp.py` | Predicts whether a patient is diabetic, with login, PDF report and prediction history | **Support Vector Machine (SVM)** |
-| **Data Analysis & Model Evaluation** | `View_data.py` | Explores the dataset and evaluates a model with visualizations | **Random Forest Classifier** |
+## Project Overview
 
-## Dataset
+DiabetesCare combines Machine Learning with modern web technologies to provide an accessible diabetes prediction and health analytics experience.
 
-`Database/diabetes.csv` has 8 medical input features and one target column:
+The application uses an SVM model trained in Python and converted to ONNX format for browser-based inference.
 
-| Feature | Description |
-|---------|-------------|
-| Pregnancies | Number of pregnancies |
-| Glucose | Plasma glucose concentration |
-| BloodPressure | Blood pressure (mm Hg) |
-| SkinThickness | Skin fold thickness (mm) |
-| Insulin | Insulin level |
-| BMI | Body mass index |
-| DiabetesPedigreeFunction | Family history based diabetes score |
-| Age | Age in years |
-| **Outcome** | Target: `1` = Diabetic, `0` = Not diabetic |
+## Key Features
 
-## Screenshots
-
-### Dataset
-![Dataset](images/dataset.jpg)
-
-### Features
-![Features](images/features1.jpg)
-
-### SVM Model
-![SVM Model](images/SVM%20model.jpg)
-
-### Random Forest: Feature Importance
-![Feature Importance](images/rf_feature_importance.png)
-
-### Random Forest: Glucose Distribution
-![Glucose Distribution](images/rf_glucose_distribution.png)
-
-### Random Forest: Correlation Heatmap
-![Correlation Heatmap](images/correlation_heatmap.png)
-
-## App 1: Diabetes Prediction System (`myapp.py`)
-
-### Features
-
-- **User authentication**: register and login system; accounts are stored locally in `users.json`
-- **Prediction**: enter patient details in the sidebar and get the result (Diabetic / Not Diabetic) with its probability
-- **PDF report**: download a formatted patient screening report (generated with ReportLab)
-- **Prediction history**: every prediction is saved to `prediction_history.csv`, which can be downloaded as CSV
-- **Model accuracy**: training and testing accuracy shown in the sidebar
-
-### How the model works
-
-1. Data is loaded from `Database/diabetes.csv`
-2. Features are standardized with `StandardScaler`
-3. Data is split 80/20 into training and test sets (`random_state=1`)
-4. A **linear-kernel SVM** is trained, wrapped in `CalibratedClassifierCV` to get probability scores
-5. The input from the sidebar is scaled the same way and passed to the model for prediction
-
-## App 2: Data Analysis & Model Evaluation (`View_data.py`)
-
-### Features
-
-- Dataset preview, info and summary statistics
-- **Data cleaning**: zero values in `Glucose`, `BloodPressure`, `SkinThickness`, `Insulin` and `BMI` are replaced with the column mean
-- **Visualizations**:
-  - Correlation heatmap
-  - Glucose distribution
-  - Diabetes outcome count
-  - Top 8 feature importances
-- **Model evaluation**: confusion matrix, classification report and accuracy score
-
-### How the model works
-
-1. Data is cleaned (zeros replaced with column mean)
-2. Data is split 80/20 into training and test sets (`random_state=42`)
-3. A **Random Forest Classifier** (100 trees) is trained
-4. The model is evaluated on the test set, and feature importances show which inputs matter most for prediction
+- **User Authentication:** User registration and login using JWT-based authentication.
+- **Machine Learning Prediction:** SVM-based diabetes prediction using eight health parameters.
+- **Browser-Based Inference:** ONNX Runtime Web executes the trained model directly in the browser.
+- **Health Analytics Dashboard:** Displays total predictions, lower predicted risk, and higher predicted risk.
+- **Prediction History:** Stores and retrieves individual users' prediction records.
+- **PDF Reports:** Generates professional downloadable prediction reports.
+- **CSV Export:** Allows users to download prediction history.
+- **History Management:** Users can clear their own prediction history.
+- **Responsive UI:** Modern dashboard designed for desktop and mobile screens.
 
 ## Tech Stack
 
-- **Language**: Python
-- **Web app**: Streamlit
-- **ML**: scikit-learn (SVM, Random Forest)
-- **Data and plots**: pandas, NumPy, Matplotlib, Seaborn
-- **Reports and images**: ReportLab, Pillow
+| Category | Technologies |
+|---|---|
+| Frontend | React.js, Vite, JavaScript, CSS |
+| Backend | Python, FastAPI |
+| Machine Learning | Scikit-learn, SVM |
+| Model Deployment | ONNX, ONNX Runtime Web |
+| Database | SQLite, SQLAlchemy |
+| Authentication | JWT, Password Hashing |
+| HTTP Client | Axios |
+| PDF Generation | jsPDF |
+| Model Conversion | ONNX, skl2onnx |
+
+## Machine Learning Model
+
+The application uses a Support Vector Machine with a linear kernel and probability calibration.
+
+### Input Features
+
+The model accepts eight input parameters:
+
+| Feature | Description |
+|---|---|
+| Pregnancies | Number of pregnancies |
+| Glucose | Plasma glucose concentration |
+| BloodPressure | Diastolic blood pressure |
+| SkinThickness | Skin fold thickness |
+| Insulin | Insulin level |
+| BMI | Body Mass Index |
+| DiabetesPedigreeFunction | Diabetes pedigree function |
+| Age | Age in years |
+
+### Model Workflow
+
+1. Load and preprocess the diabetes dataset.
+2. Handle missing and invalid zero values using median imputation.
+3. Standardize numerical features using StandardScaler.
+4. Train an SVM classifier with a linear kernel.
+5. Apply probability calibration.
+6. Convert the trained pipeline into ONNX format.
+7. Load the ONNX model in the React application using ONNX Runtime Web.
+8. Generate predictions directly in the browser.
+
+The preprocessing pipeline is included in the ONNX model, ensuring consistent preprocessing during inference.
+
+## Model Evaluation
+
+The model was evaluated using a stratified train-test split.
+
+| Metric | Score |
+|---|---:|
+| Accuracy | 70.13% |
+| Precision | 59.09% |
+| Recall | 48.15% |
+| F1 Score | 53.06% |
+| ROC-AUC | 81.33% |
+
+These results represent experimental model performance on the test dataset and should not be interpreted as clinical validation.
+
+## Application Architecture
+
+The application follows a frontend-backend architecture:
+
+- **React Frontend:** Handles user interaction, form validation, ONNX inference, dashboard analytics, and report generation.
+- **FastAPI Backend:** Handles authentication, user profiles, and prediction history APIs.
+- **SQLite Database:** Stores user accounts and prediction records.
+- **ONNX Model:** Performs browser-based Machine Learning inference.
 
 ## Project Structure
 
-```
-.
-├── .devcontainer/          # Dev container configuration
-├── Database/
-│   └── diabetes.csv        # Dataset
-├── images/                 # Images used by the project
-├── myapp.py                # Prediction app (SVM)
-├── View_data.py            # Data analysis app (Random Forest)
-├── requirements.txt
+```text
+Diabetic_Predictive_Model/
+│
+├── backend/
+│   ├── auth.py
+│   ├── database.py
+│   ├── main.py
+│   ├── models.py
+│   ├── prediction.py
+│   ├── schemas.py
+│   └── security.py
+│
+├── frontend/
+│   ├── public/
+│   │   └── models/
+│   │       └── diabetes_svm_model.onnx
+│   └── src/
+│       ├── App.jsx
+│       ├── App.css
+│       ├── Auth.jsx
+│       ├── api.js
+│       └── main.jsx
+│
+├── models/
+│   ├── convert_model.py
+│   ├── diabetes_svm_model.onnx
+│   ├── diabetes_svm_pipeline.joblib
+│   └── test_model.py
+│
+├── images/
+├── .gitignore
+├── package.json
+├── package-lock.json
 └── README.md
 ```
 
 ## Getting Started
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/arpitatandon-ds/Diabetic_Predictive_Model.git
+
 cd Diabetic_Predictive_Model
 ```
 
-### 2. Create a virtual environment and install dependencies
+### 2. Backend Setup
+
+Create and activate a Python virtual environment:
 
 ```bash
+cd backend
+
 python -m venv venv
+```
 
-# Windows
+Windows:
+
+```bash
 venv\Scripts\activate
-# macOS / Linux
-source venv/bin/activate
-
-pip install -r requirements.txt
 ```
 
-### 3. Run the apps
-
-Prediction app (SVM):
+Install backend dependencies:
 
 ```bash
-streamlit run myapp.py
+pip install fastapi uvicorn sqlalchemy python-jose[cryptography] pwdlib[argon2] python-multipart email-validator python-dotenv
 ```
 
-Data analysis app (Random Forest):
+Create a `.env` file inside the backend directory and configure the JWT settings:
+
+```env
+SECRET_KEY=your_secret_key
+ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=30
+```
+
+Start the FastAPI server:
 
 ```bash
-streamlit run View_data.py
+uvicorn main:app --reload
 ```
 
-Run both commands from the project root folder. The app opens in your browser at `http://localhost:8501`.
+Backend API:
 
-## Usage
+`http://127.0.0.1:8000`
 
-**Prediction app**
-1. Register a new account, then log in
-2. Enter the patient's details in the sidebar
-3. Click **Predict** to see the result and probability
-4. Download the PDF report, or use **Download History** to get all past predictions
+Interactive API documentation:
 
-**Analysis app**
-1. Scroll through the dataset overview and charts
-2. Check the confusion matrix, classification report and feature importance at the bottom
+`http://127.0.0.1:8000/docs`
 
-## Notes
+### 3. Frontend Setup
 
-- `users.json` and `prediction_history.csv` are created automatically when you register and predict. They are excluded from the repository through `.gitignore`.
-- Passwords in this demo are stored as plain text in `users.json`. For a real-world application, they should be hashed.
-- This project is for learning purposes. It is **not a medical diagnosis tool**; always consult a qualified doctor.
+Open another terminal:
+
+```bash
+cd frontend
+
+npm install
+```
+
+Start the React development server:
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed by Vite in your browser.
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/auth/signup` | Register a new user |
+| POST | `/auth/login` | Authenticate user |
+| GET | `/auth/profile` | Retrieve authenticated user profile |
+| POST | `/predictions/` | Save a prediction |
+| GET | `/predictions/` | Retrieve prediction history |
+| DELETE | `/predictions/` | Clear user's prediction history |
+
+## Future Enhancements
+
+- Individual prediction details and report downloads from history.
+- Advanced health analytics and visualization.
+- Deployment of the full-stack application.
+- Improved model evaluation and validation.
+
+## Disclaimer
+
+This project is developed for educational and experimental purposes only. Its predictions are not medical diagnoses or clinically validated risk assessments. Always consult a qualified healthcare professional for medical advice.
 
 ## Author
 
 **Arpita Tandon**
+
 GitHub: [@arpitatandon-ds](https://github.com/arpitatandon-ds)
