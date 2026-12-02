@@ -90,9 +90,8 @@ The application follows a frontend-backend architecture:
 - **ONNX Model:** Performs browser-based Machine Learning inference.
 
 ## Project Structure
-
-```text
-Diabetic_Predictive_Model/
+```
+Diabetic_Prediction_model/
 │
 ├── backend/
 │   ├── auth.py
@@ -114,16 +113,27 @@ Diabetic_Predictive_Model/
 │       ├── api.js
 │       └── main.jsx
 │
+├── Database/
+│   └── diabetes.csv
+│
+├── images/
+│
 ├── models/
 │   ├── convert_model.py
 │   ├── diabetes_svm_model.onnx
 │   ├── diabetes_svm_pipeline.joblib
 │   └── test_model.py
 │
-├── images/
-├── .gitignore
+├── public/
+│   └── models/
+│       └── diabetes_svm_model.onnx
+│
+├── myapp.py
+├── View_data.py
+├── requirements.txt
 ├── package.json
 ├── package-lock.json
+├── .gitignore
 └── README.md
 ```
 
